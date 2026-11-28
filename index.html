@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>投資の地図 — はじめての資産運用</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1A2744;
+  --navy-mid: #243358;
+  --navy-light: #2E4070;
+  --gold: #D4AF37;
+  --gold-light: #E8C84A;
+  --gold-pale: #F5E9A0;
+  --bg: #EEF2F7;
+  --white: #FFFFFF;
+  --text: #1A2744;
+  --text-soft: #4A5568;
+  --text-mute: #718096;
+  --green: #2D9E6B;
+  --red: #E05252;
+  --accent2: #3A7BD5;
+  --radius: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 56px;
+}
+
+.nav-title {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 400;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--gold-light);
+  background: rgba(255,255,255,0.08);
+}
+
+/* ===== SECTIONS ===== */
+section {
+  min-height: 100vh;
+  padding: 80px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+section.full-bleed {
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ===== HERO ===== */
+#hero {
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 32px 60px;
+  max-width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hero-eyebrow {
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  color: var(--white);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.hero-title span {
+  color: var(--gold);
+}
+
+.hero-sub {
+  color: rgba(255,255,255,0.65);
+  font-size: 1rem;
+  font-weight: 300;
+  max-width: 480px;
+  margin-bottom: 48px;
+}
+
+.hero-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-width: 640px;
+}
+
+.hero-chapter {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(212,175,55,0.3);
+  color: rgba(255,255,255,0.8);
+  font-size: 0.78rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.hero-chapter:hover {
+  background: rgba(212,175,55,0.15);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+/* ===== SECTION HEADERS ===== */
+.sec-num {
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+  opacity: 0.6;
+}
+
+.sec-title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+
+.sec-lead {
+  font-size: 1rem;
+  color: var(--text-soft);
+  font-weight: 400;
+  margin-bottom: 36px;
+  max-width: 600px;
+}
+
+/* ===== CARDS ===== */
+.card-row {
+  display: grid;
+  gap: 16px;
+}
+
+.card-row.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  border: 1px solid rgba(26,39,68,0.08);
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+
+.card p {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  line-height: 1.65;
+}
+
+/* ===== HIGHLIGHT BOX ===== */
+.highlight-box {
+  background: var(--navy);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+
+.highlight-box h3 {
+  color: var(--gold);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.highlight-box p {
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.7;
+}
+
+/* ===== DIVIDER ===== */
+.section-divider {
+  width: 48px;
+  height: 3px;
+  background: var(--gold);
+  margin-bottom: 32px;
+  border-radius: 2px;
+}
+
+/* ===== SVG WRAPPER ===== */
+.svg-wrap {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(26,39,68,0.08);
+}
+
+.svg-label {
+  font-size: 0.75rem;
+  color: var(--text-mute);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* ===== STEP LIST ===== */
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  border: 1px solid rgba(26,39,68,0.08);
+}
+
+.step-num {
+  background: var(--navy);
+  color: var(--gold);
+  font-weight: 900;
+  font-size: 1.1rem;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-body h4 {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+  color: var(--navy);
+}
+
+.step-body p {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+/* ===== COMPARE TABLE ===== */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 0.88rem;
+}
+
+.compare-table th {
+  background: var(--navy);
+  color: var(--gold);
+  padding: 14px 18px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.compare-table td {
+  padding: 13px 18px;
+  border-bottom: 1px solid rgba(26,39,68,0.07);
+  color: var(--text-soft);
+  vertical-align: top;
+}
+
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:nth-child(even) td { background: rgba(238,242,247,0.5); }
+
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 4px;
+}
+
+.tag.green { background: rgba(45,158,107,0.12); color: var(--green); }
+.tag.red { background: rgba(224,82,82,0.1); color: var(--red); }
+.tag.blue { background: rgba(58,123,213,0.1); color: var(--accent2); }
+.tag.gold { background: rgba(212,175,55,0.15); color: #9A7E20; }
+
+/* ===== NISA SECTION ===== */
+.nisa-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.nisa-card {
+  border-radius: var(--radius);
+  padding: 24px;
+  border: 2px solid;
+}
+
+.nisa-card.tsumitate {
+  border-color: var(--green);
+  background: rgba(45,158,107,0.04);
+}
+
+.nisa-card.seichoh {
+  border-color: var(--accent2);
+  background: rgba(58,123,213,0.04);
+}
+
+.nisa-card-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.tsumitate .nisa-card-label { color: var(--green); }
+.seichoh .nisa-card-label { color: var(--accent2); }
+
+.nisa-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
+
+.nisa-card ul {
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.nisa-card ul li {
+  padding: 4px 0;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.nisa-card ul li::before {
+  content: '→';
+  font-size: 0.75rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.tsumitate ul li::before { color: var(--green); }
+.seichoh ul li::before { color: var(--accent2); }
+
+/* ===== SUMMARY GRID ===== */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.summary-item {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  text-align: center;
+  border: 1px solid rgba(26,39,68,0.08);
+}
+
+.summary-item .s-icon { font-size: 1.8rem; margin-bottom: 8px; }
+.summary-item .s-name { font-size: 0.8rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.summary-item .s-yield { font-size: 1.2rem; font-weight: 900; color: var(--gold); }
+.summary-item .s-risk { font-size: 0.72rem; color: var(--text-mute); margin-top: 4px; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  padding: 32px;
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 640px) {
+  .card-row.cols-2, .card-row.cols-3 { grid-template-columns: 1fr; }
+  .nisa-cards { grid-template-columns: 1fr; }
+  .summary-grid { grid-template-columns: repeat(2, 1fr); }
+  nav { padding: 0 16px; }
+  .nav-links { display: none; }
+  section { padding: 80px 20px 50px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-title">投資の地図</div>
+  <div class="nav-links">
+    <a href="#capitalism">資本主義</a>
+    <a href="#stocks">株式</a>
+    <a href="#start">始め方</a>
+    <a href="#fund">ファンド</a>
+    <a href="#index">インデックス</a>
+    <a href="#gold">金</a>
+    <a href="#realestate">不動産</a>
+    <a href="#summary">まとめ</a>
+    <a href="#nisa">NISA</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="full-bleed">
+  <div class="hero-eyebrow">INVESTMENT GUIDE FOR BEGINNERS</div>
+  <h1 class="hero-title">お金に<span>働いて</span>もらう<br>最初の地図</h1>
+  <p class="hero-sub">投資って難しそう——そんなイメージを、ひとつずつ丁寧にほぐします。</p>
+  <div class="hero-chapters">
+    <a href="#capitalism" class="hero-chapter">01 資本主義とは</a>
+    <a href="#stocks" class="hero-chapter">02 株・企業とは</a>
+    <a href="#start" class="hero-chapter">03 株の始め方</a>
+    <a href="#fund" class="hero-chapter">04 ファンド・ETF</a>
+    <a href="#index" class="hero-chapter">05 インデックス vs アクティブ</a>
+    <a href="#gold" class="hero-chapter">06 金（ゴールド）</a>
+    <a href="#realestate" class="hero-chapter">07 不動産</a>
+    <a href="#summary" class="hero-chapter">08 まとめ・利回り</a>
+    <a href="#nisa" class="hero-chapter">09 NISA</a>
+  </div>
+</section>
+
+<!-- 01 資本主義 -->
+<section id="capitalism">
+  <div class="sec-num">01</div>
+  <div class="section-divider"></div>
+  <h2 class="sec-title">資本主義と経済の仕組み</h2>
+  <p class="sec-lead">「お金がお金を生む」——この仕組みを理解すれば、投資の意味が見えてきます。</p>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 760 220" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP', sans-serif">
+      <!-- Background -->
+      <rect width="760" height="220" fill="#F0F4F8" rx="8"/>
+
+      <!-- Boxes -->
+      <!-- 労働者 -->
+      <rect x="30" y="70" width="140" height="80" rx="10" fill="#1A2744"/>
+      <text x="100" y="104" text-anchor="middle" fill="#D4AF37" font-size="22">👷</text>
+      <text x="100" y="128" text-anchor="middle" fill="white" font-size="13" font-weight="700">労働者</text>
+      <text x="100" y="144" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">働いて給料を得る</text>
+
+      <!-- 企業 -->
+      <rect x="310" y="70" width="140" height="80" rx="10" fill="#1A2744"/>
+      <text x="380" y="104" text-anchor="middle" fill="#D4AF37" font-size="22">🏭</text>
+      <text x="380" y="128" text-anchor="middle" fill="white" font-size="13" font-weight="700">企業</text>
+      <text x="380" y="144" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">商品・サービスを作る</text>
+
+      <!-- 投資家 -->
+      <rect x="590" y="70" width="140" height="80" rx="10" fill="#D4AF37"/>
+      <text x="660" y="104" text-anchor="middle" fill="#1A2744" font-size="22">💰</text>
+      <text x="660" y="128" text-anchor="middle" fill="#1A2744" font-size="13" font-weight="700">投資家</text>
+      <text x="660" y="144" text-anchor="middle" fill="rgba(26,39,68,0.7)" font-size="10">お金を提供して利益を得る</text>
+
+      <!-- Arrows: 労働者→企業 -->
+      <line x1="175" y1="100" x2="305" y2="100" stroke="#2D9E6B" stroke-width="2" marker-end="url(#arrowG)"/>
+      <text x="240" y="92" text-anchor="middle" fill="#2D9E6B" font-size="10" font-weight="700">労働力</text>
+
+      <line x1="310" y1="130" x2="180" y2="130" stroke="#3A7BD5" stroke-width="2" marker-end="url(#arrowB)"/>
+      <text x="244" y="148" text-anchor="middle" fill="#3A7BD5" font-size="10" font-weight="700">給料・賃金</text>
+
+      <!-- 企業→投資家 -->
+      <line x1="455" y1="100" x2="585" y2="100" stroke="#2D9E6B" stroke-width="2" marker-end="url(#arrowG)"/>
+      <text x="520" y="92" text-anchor="middle" fill="#2D9E6B" font-size="10" font-weight="700">利益・配当</text>
+
+      <line x1="590" y1="130" x2="460" y2="130" stroke="#D4AF37" stroke-width="2" marker-end="url(#arrowGold)"/>
+      <text x="524" y="148" text-anchor="middle" fill="#B8961F" font-size="10" font-weight="700">投資・資本</text>
+
+      <defs>
+        <marker id="arrowG" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#2D9E6B"/>
+        </marker>
+        <marker id="arrowB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#3A7BD5"/>
+        </marker>
+        <marker id="arrowGold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#D4AF37"/>
+        </marker>
+      </defs>
+
+      <!-- Bottom label -->
+      <text x="380" y="205" text-anchor="middle" fill="#718096" font-size="11">この「循環」が経済の基本。投資とは、この循環に資本で参加すること。</text>
+    </svg>
+  </div>
+
+  <div class="card-row cols-3">
+    <div class="card">
+      <span class="card-icon">📈</span>
+      <h3>経済成長とは</h3>
+      <p>企業が稼ぎを増やし、働く人が増え、賃金が上がり、消費が活発になる——この好循環が続く状態。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">💸</span>
+      <h3>インフレとは</h3>
+      <p>モノの値段が上がること。預金だけでは実質的な価値が目減りする。だから「お金を動かす」ことが必要になる。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏦</span>
+      <h3>金利とは</h3>
+      <p>お金を貸す・借りるときのコスト。金利が高いと借り入れが減り景気が冷える。低いと投資が活発になる。</p>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:20px;">
+    <h3>💡 重要なポイント</h3>
+    <p>現金を銀行に預けているだけでは、インフレで購買力が下がり続けます。投資とは「お金にも働いてもらう」行為です。リスクをゼロにはできませんが、リスクを「取らない」ことにも、実はリスクがあります。</p>
+  </div>
+</section>
+
+<!-- 02 株式 -->
+<section id="stocks">
+  <div class="sec-num">02</div>
+  <div class="section-divider"></div>
+  <h2 class="sec-title">株・企業とは何か</h2>
+  <p class="sec-lead">株を買うとは、会社の「オーナーの一員」になること。</p>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 700 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP', sans-serif">
+      <rect width="700" height="200" fill="#F0F4F8" rx="8"/>
+
+      <!-- Company circle -->
+      <circle cx="350" cy="100" r="60" fill="#1A2744" stroke="none"/>
+      <text x="350" y="92" text-anchor="middle" fill="#D4AF37" font-size="18">🏢</text>
+      <text x="350" y="112" text-anchor="middle" fill="white" font-size="12" font-weight="700">株式会社</text>
+      <text x="350" y="128" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">資本金で運営</text>
+
+      <!-- Investors around -->
+      <!-- Left top -->
+      <circle cx="130" cy="60" r="36" fill="#E8C84A" opacity="0.9"/>
+      <text x="130" y="52" text-anchor="middle" fill="#1A2744" font-size="14">🧑‍💼</text>
+      <text x="130" y="68" text-anchor="middle" fill="#1A2744" font-size="10" font-weight="700">Aさん</text>
+      <text x="130" y="80" text-anchor="middle" fill="#1A2744" font-size="9">30株 (30%)</text>
+
+      <!-- Right top -->
+      <circle cx="570" cy="60" r="36" fill="#E8C84A" opacity="0.9"/>
+      <text x="570" y="52" text-anchor="middle" fill="#1A2744" font-size="14">👩‍💼</text>
+      <text x="570" y="68" text-anchor="middle" fill="#1A2744" font-size="10" font-weight="700">Bさん</text>
+      <text x="570" y="80" text-anchor="middle" fill="#1A2744" font-size="9">40株 (40%)</text>
+
+      <!-- Bottom -->
+      <circle cx="130" cy="155" r="36" fill="#D4AF37" opacity="0.7"/>
+      <text x="130" y="147" text-anchor="middle" fill="#1A2744" font-size="14">🧓</text>
+      <text x="130" y="163" text-anchor="middle" fill="#1A2744" font-size="10" font-weight="700">Cさん</text>
+      <text x="130" y="175" text-anchor="middle" fill="#1A2744" font-size="9">30株 (30%)</text>
+
+      <!-- Right bottom: You -->
+      <circle cx="570" cy="155" r="36" fill="#2D9E6B" opacity="0.8"/>
+      <text x="570" y="147" text-anchor="middle" fill="white" font-size="14">🙋</text>
+      <text x="570" y="163" text-anchor="middle" fill="white" font-size="10" font-weight="700">あなた</text>
+      <text x="570" y="175" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9">1株から参加可</text>
+
+      <!-- Lines -->
+      <line x1="162" y1="72" x2="295" y2="82" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="534" y1="72" x2="405" y2="82" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="162" y1="145" x2="295" y2="118" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="535" y1="145" x2="405" y2="118" stroke="#2D9E6B" stroke-width="2" stroke-dasharray="4,3"/>
+
+      <text x="350" y="193" text-anchor="middle" fill="#718096" font-size="11">株主 ＝ 会社のオーナーの一人。保有比率に応じて利益（配当）が分配される。</text>
+    </svg>
+    <div class="svg-label">会社は株主から集めた資金で事業を行い、利益を株主に還元する</div>
+  </div>
+
+  <div class="card-row cols-2">
+    <div class="card">
+      <span class="card-icon">💹</span>
+      <h3>株価とは</h3>
+      <p>その会社の「今の評価額」。業績が良ければ上がり、悪ければ下がる。需要と供給で日々変動する。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📬</span>
+      <h3>配当とは</h3>
+      <p>会社が利益の一部を株主に配るお金。年1〜2回支払われることが多い。保有しているだけで受け取れる。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📊</span>
+      <h3>キャピタルゲインとは</h3>
+      <p>安く買って高く売った差額の利益。株価が上昇した分だけ儲かる仕組み。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">⚠️</span>
+      <h3>リスクとは</h3>
+      <p>会社が不振なら株価は下落。最悪、倒産すれば投資額がゼロになることも。分散投資が大切。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 始め方 -->
+<section id="start">
+  <div class="sec-num">03</div>
+  <div class="section-divider"></div>
+  <h2 class="sec-title">株を始めるには？ ネット証券</h2>
+  <p class="sec-lead">口座開設から最初の購入まで、流れを把握しましょう。</p>
+
+  <div class="step-list">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>ネット証券で口座を開設する</h4>
+        <p>SBI証券・楽天証券・マネックス証券などがメジャー。スマホから10〜20分で申し込み可能。本人確認書類（マイナンバーカードなど）が必要。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>NISA口座を同時に申し込む</h4>
+        <p>通常の口座と一緒にNISA口座も開設しておくと、利益に税金がかからない。迷ったら最初からNISAで。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>入金する</h4>
+        <p>証券口座に自分の銀行から振込む。最近はクイック入金（即時反映）が一般的。金額は1,000円から始められる。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>銘柄を選んで注文する</h4>
+        <p>スマホアプリから検索→数量を入力→注文確定。日本株は100株単位が基本（単元未満株なら1株から買える）。</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>証券会社</th>
+          <th>特徴</th>
+          <th>おすすめポイント</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SBI証券</strong></td>
+          <td>国内最大手、手数料が安い</td>
+          <td><span class="tag green">初心者</span>IPO銘柄が豊富</td>
+        </tr>
+        <tr>
+          <td><strong>楽天証券</strong></td>
+          <td>楽天ポイントで投資可能</td>
+          <td><span class="tag blue">ポイント活用</span>楽天経済圏の人に</td>
+        </tr>
+        <tr>
+          <td><strong>マネックス証券</strong></td>
+          <td>米国株が充実</td>
+          <td><span class="tag gold">米国株</span>全株指値注文可</td>
+        </tr>
+        <tr>
+          <td><strong>auカブコム証券</strong></td>
+          <td>逆指値など注文機能が豊富</td>
+          <td><span class="tag blue">au連携</span>Pontaポイント活用</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 04 ファンド・ETF -->
+<section id="fund">
+  <div class="sec-num">04</div>
+  <div class="section-divider"></div>
+  <h2 class="sec-title">ファンド・ETFとは</h2>
+  <p class="sec-lead">「1本買うだけで分散投資」できる便利な金融商品です。</p>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 700 220" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP', sans-serif">
+      <rect width="700" height="220" fill="#F0F4F8" rx="8"/>
+
+      <!-- Investor -->
+      <circle cx="80" cy="110" r="44" fill="#1A2744"/>
+      <text x="80" y="102" text-anchor="middle" fill="#D4AF37" font-size="20">🙋</text>
+      <text x="80" y="120" text-anchor="middle" fill="white" font-size="11" font-weight="700">投資家</text>
+      <text x="80" y="134" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="9">1万円</text>
+
+      <!-- Fund Box -->
+      <rect x="175" y="40" width="230" height="140" rx="12" fill="white" stroke="#D4AF37" stroke-width="2"/>
+      <text x="290" y="65" text-anchor="middle" fill="#1A2744" font-size="12" font-weight="700">投資信託（ファンド）</text>
+      <text x="290" y="82" text-anchor="middle" fill="#718096" font-size="10">運用会社がまとめて運用</text>
+
+      <!-- Mini stocks inside fund -->
+      <rect x="192" y="95" width="58" height="30" rx="6" fill="#EEF2F7"/>
+      <text x="221" y="115" text-anchor="middle" fill="#1A2744" font-size="9">トヨタ</text>
+
+      <rect x="260" y="95" width="58" height="30" rx="6" fill="#EEF2F7"/>
+      <text x="289" y="115" text-anchor="middle" fill="#1A2744" font-size="9">ソニー</text>
+
+      <rect x="328" y="95" width="58" height="30" rx="6" fill="#EEF2F7"/>
+      <text x="357" y="115" text-anchor="middle" fill="#1A2744" font-size="9">任天堂</text>
+
+      <rect x="192" y="134" width="58" height="30" rx="6" fill="#EEF2F7"/>
+      <text x="221" y="154" text-anchor="middle" fill="#1A2744" font-size="9">Apple</text>
+
+      <rect x="260" y="134" width="58" height="30" rx="6" fill="#EEF2F7"/>
+      <text x="289" y="154" text-anchor="middle" fill="#1A2744" font-size="9">Amazon</text>
+
+      <rect x="328" y="134" width="58" height="30" rx="6" fill="#EEF2F7"/>
+      <text x="357" y="154" text-anchor="middle" fill="#1A2744" font-size="9">+数百社</text>
+
+      <!-- Arrow in -->
+      <line x1="130" y1="110" x2="172" y2="110" stroke="#D4AF37" stroke-width="2" marker-end="url(#arrowF)"/>
+
+      <!-- Arrow out -->
+      <line x1="408" y1="110" x2="455" y2="110" stroke="#2D9E6B" stroke-width="2" marker-end="url(#arrowFG)"/>
+
+      <!-- Result -->
+      <rect x="460" y="75" width="210" height="70" rx="10" fill="#2D9E6B" opacity="0.9"/>
+      <text x="565" y="104" text-anchor="middle" fill="white" font-size="12" font-weight="700">分散されたリターン</text>
+      <text x="565" y="122" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="10">1社が下がっても他でカバー</text>
+      <text x="565" y="137" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="9">小額から分散投資が可能</text>
+
+      <defs>
+        <marker id="arrowF" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#D4AF37"/>
+        </marker>
+        <marker id="arrowFG" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#2D9E6B"/>
+        </marker>
+      </defs>
+
+      <text x="350" y="208" text-anchor="middle" fill="#718096" font-size="11">ファンドを通じれば、少ない資金で何百社にも分散できる</text>
+    </svg>
+  </div>
+
+  <div class="card-row cols-2">
+    <div class="card">
+      <span class="card-icon">📦</span>
+      <h3>投資信託（ミューチュアルファンド）</h3>
+      <p>運用会社がプロとして運用。1日1回の基準価額で売買。毎月100円〜の積立が可能。手数料は商品により異なる。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📊</span>
+      <h3>ETF（上場投資信託）</h3>
+      <p>投資信託を証券取引所に上場させたもの。株と同じようにリアルタイムで売買できる。信託報酬が安い傾向。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 インデックス vs アクティブ -->
+<section id="index">
+  <div class="sec-num">05</div>
+  <div class="section-divider"></div>
+  <h2 class="sec-title">インデックス vs アクティブ</h2>
+  <p class="sec-lead">「市場に乗る」か「市場に勝とうとする」か——初心者はどちらがいい？</p>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 700 240" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP', sans-serif">
+      <rect width="700" height="240" fill="#F0F4F8" rx="8"/>
+
+      <!-- Graph lines -->
+      <!-- Grid -->
+      <line x1="80" y1="40" x2="80" y2="195" stroke="#CBD5E0" stroke-width="1"/>
+      <line x1="80" y1="195" x2="650" y2="195" stroke="#CBD5E0" stroke-width="1"/>
+      <line x1="80" y1="145" x2="650" y2="145" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="4,4"/>
+      <line x1="80" y1="95" x2="650" y2="95" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="4,4"/>
+
+      <!-- Y labels -->
+      <text x="70" y="198" text-anchor="end" fill="#718096" font-size="10">0</text>
+      <text x="70" y="148" text-anchor="end" fill="#718096" font-size="10">+30%</text>
+      <text x="70" y="98" text-anchor="end" fill="#718096" font-size="10">+60%</text>
+
+      <!-- X labels (years) -->
+      <text x="80" y="210" text-anchor="middle" fill="#718096" font-size="10">2019</text>
+      <text x="220" y="210" text-anchor="middle" fill="#718096" font-size="10">2020</text>
+      <text x="360" y="210" text-anchor="middle" fill="#718096" font-size="10">2021</text>
+      <text x="500" y="210" text-anchor="middle" fill="#718096" font-size="10">2022</text>
+      <text x="640" y="210" text-anchor="middle" fill="#718096" font-size="10">2023</text>
+
+      <!-- Index line (steady upward) -->
+      <polyline points="80,195 150,180 220,160 290,145 360,120 430,105 500,118 570,95 640,72"
+        fill="none" stroke="#1A2744" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Active line (volatile, ends lower) -->
+      <polyline points="80,195 150,165 220,140 290,120 360,90 430,115 500,140 570,110 640,100"
+        fill="none" stroke="#E05252" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,3"/>
+
+      <!-- Legend -->
+      <line x1="100" y1="228" x2="130" y2="228" stroke="#1A2744" stroke-width="2.5"/>
+      <text x="135" y="232" fill="#1A2744" font-size="10" font-weight="700">インデックス（市場平均）</text>
+
+      <line x1="310" y1="228" x2="340" y2="228" stroke="#E05252" stroke-width="2" stroke-dasharray="6,3"/>
+      <text x="345" y="232" fill="#E05252" font-size="10" font-weight="700">アクティブファンド（平均的な例）</text>
+    </svg>
+    <div class="svg-label">長期では約80%のアクティブファンドがインデックスに負けるとされる（S&P500比較）</div>
+  </div>
+
+  <div class="card-row cols-2">
+    <div class="card">
+      <h3>📌 インデックスファンド</h3>
+      <p style="margin-bottom:12px;">日経平均やS&P500などの指数に連動するよう設計された商品。<br><br>
+      <strong>コスト</strong>：信託報酬が低い（年0.1%前後）<br>
+      <strong>運用</strong>：機械的・自動的<br>
+      <strong>実績</strong>：長期では多くのアクティブを上回る</p>
+      <p style="font-size:0.82rem;color:#2D9E6B;font-weight:700;">→ 初心者にはこちらがおすすめ</p>
+    </div>
+    <div class="card">
+      <h3>⚡ アクティブファンド</h3>
+      <p style="margin-bottom:12px;">ファンドマネージャーが銘柄を選んで「市場平均以上」を目指す商品。<br><br>
+      <strong>コスト</strong>：信託報酬が高い（年1〜2%）<br>
+      <strong>運用</strong>：人が判断<br>
+      <strong>実績</strong>：長期では平均を下回ることが多い</p>
+      <p style="font-size:0.82rem;color:#E05252;font-weight:700;">→ 商品選びに注意が必要</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 金 -->
+<section id="gold">
+  <div class="sec-num">06</div>
+  <div class="section-divider"></div>
+  <h2 class="sec-title">金（ゴールド）への投資</h2>
+  <p class="sec-lead">世界最古の「価値の保存手段」。株と逆に動く傾向があり、守りの資産として注目されます。</p>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 700 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP', sans-serif">
+      <rect width="700" height="200" fill="#F0F4F8" rx="8"/>
+
+      <!-- Scale visualization: risk vs return -->
+      <!-- Base -->
+      <rect x="80" y="140" width="540" height="8" rx="4" fill="#CBD5E0"/>
+
+      <!-- Items on scale -->
+      <!-- 現金 -->
+      <rect x="80" y="90" width="70" height="45" rx="8" fill="#718096" opacity="0.8"/>
+      <text x="115" y="110" text-anchor="middle" fill="white" font-size="11" font-weight="700">現金</text>
+      <text x="115" y="125" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9">ほぼ0%</text>
+      <text x="115" y="158" text-anchor="middle" fill="#718096" font-size="10">低リスク</text>
+      <text x="115" y="170" text-anchor="middle" fill="#718096" font-size="10">低リターン</text>
+
+      <!-- 債券 -->
+      <rect x="168" y="80" width="80" height="55" rx="8" fill="#3A7BD5" opacity="0.85"/>
+      <text x="208" y="102" text-anchor="middle" fill="white" font-size="11" font-weight="700">債券</text>
+      <text x="208" y="118" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9">1〜4%</text>
+      <text x="208" y="158" text-anchor="middle" fill="#3A7BD5" font-size="10">低〜中</text>
+      <text x="208" y="170" text-anchor="middle" fill="#3A7BD5" font-size="10">リスク</text>
+
+      <!-- 金 (highlighted) -->
+      <rect x="263" y="65" width="88" height="70" rx="8" fill="#D4AF37"/>
+      <text x="307" y="88" text-anchor="middle" fill="#1A2744" font-size="13" font-weight="700">🥇 金</text>
+      <text x="307" y="106" text-anchor="middle" fill="#1A2744" font-size="11" font-weight="700">GOLD</text>
+      <text x="307" y="122" text-anchor="middle" fill="rgba(26,39,68,0.7)" font-size="9">3〜8%</text>
+      <text x="307" y="158" text-anchor="middle" fill="#B8961F" font-size="10" font-weight="700">↑ 今ここ</text>
+
+      <!-- 不動産 -->
+      <rect x="368" y="70" width="80" height="65" rx="8" fill="#2D9E6B" opacity="0.9"/>
+      <text x="408" y="98" text-anchor="middle" fill="white" font-size="11" font-weight="700">不動産</text>
+      <text x="408" y="114" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9">3〜7%</text>
+      <text x="408" y="158" text-anchor="middle" fill="#2D9E6B" font-size="10">中リスク</text>
+      <text x="408" y="170" text-anchor="middle" fill="#2D9E6B" font-size="10">中リターン</text>
+
+      <!-- 株式 -->
+      <rect x="460" y="45" width="80" height="90" rx="8" fill="#1A2744"/>
+      <text x="500" y="80" text-anchor="middle" fill="#D4AF37" font-size="11" font-weight="700">株式</text>
+      <text x="500" y="96" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9">5〜12%</text>
+      <text x="500" y="158" text-anchor="middle" fill="#1A2744" font-size="10" font-weight="700">高リターン</text>
+      <text x="500" y="170" text-anchor="middle" fill="#1A2744" font-size="10">高リスク</text>
+
+      <!-- Arrow -->
+      <text x="560" y="45" fill="#718096" font-size="11" font-weight="700">リスク↑</text>
+      <text x="558" y="58" fill="#718096" font-size="11" font-weight="700">リターン↑</text>
+
+      <text x="350" y="193" text-anchor="middle" fill="#718096" font-size="11">金は「有事の資産」。株が暴落する時に金が上がる傾向がある（逆相関）。</text>
+    </svg>
+    <div class="svg-label">各資産クラスのリスクとリターンのイメージ（年利は過去実績の目安）</div>
+  </div>
+
+  <div class="card-row cols-3">
+    <div class="card">
+      <span class="card-icon">🛡️</span>
+      <h3>金の特徴</h3>
+      <p>利子・配当なし。価値が「物」に裏付けられている。インフレに強く、地政学リスク時に上昇しやすい。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🛒</span>
+      <h3>金の買い方</h3>
+      <p>①現物（金貨・インゴット）②純金積立③金ETF（GLD等）④金鉱株。証券口座からETFが最も手軽。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📐</span>
+      <h3>ポートフォリオの中での役割</h3>
+      <p>全資産の5〜15%程度を金にする人が多い。株との「分散効果」が目的。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 不動産 -->
+<section id="realestate">
+  <div class="sec-num">07</div>
+  <div class="section-divider"></div>
+  <h2 class="sec-title">不動産投資</h2>
+  <p class="sec-lead">家賃収入という「毎月のキャッシュフロー」が魅力。ただし初期費用と管理コストが大きい。</p>
+
+  <div class="card-row cols-2" style="margin-bottom:20px;">
+    <div class="card">
+      <span class="card-icon">🏠</span>
+      <h3>現物不動産</h3>
+      <p>アパート・マンション・戸建てを購入して家賃収入を得る。レバレッジ（借入）を活用できる一方、初期費用が数百万〜数千万円必要。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏢</span>
+      <h3>REIT（不動産投資信託）</h3>
+      <p>プロが集めたビル・商業施設・ホテルなどに間接的に投資できる。証券口座から数万円で購入可能。分配金（配当相当）が年2〜5%程度。</p>
+    </div>
+  </div>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 700 180" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP', sans-serif">
+      <rect width="700" height="180" fill="#F0F4F8" rx="8"/>
+
+      <!-- Title -->
+      <text x="350" y="30" text-anchor="middle" fill="#1A2744" font-size="13" font-weight="700">不動産投資の収益構造（現物の例）</text>
+
+      <!-- Flow -->
+      <rect x="40" y="50" width="130" height="60" rx="8" fill="#1A2744"/>
+      <text x="105" y="78" text-anchor="middle" fill="#D4AF37" font-size="12" font-weight="700">物件を購入</text>
+      <text x="105" y="98" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">銀行ローン活用可</text>
+
+      <line x1="175" y1="80" x2="215" y2="80" stroke="#D4AF37" stroke-width="2" marker-end="url(#arrowR)"/>
+
+      <rect x="218" y="50" width="130" height="60" rx="8" fill="#2E4070"/>
+      <text x="283" y="78" text-anchor="middle" fill="white" font-size="12" font-weight="700">入居者に貸す</text>
+      <text x="283" y="98" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">管理会社に委託OK</text>
+
+      <line x1="352" y1="80" x2="392" y2="80" stroke="#D4AF37" stroke-width="2" marker-end="url(#arrowR)"/>
+
+      <rect x="395" y="50" width="130" height="60" rx="8" fill="#2D9E6B"/>
+      <text x="460" y="78" text-anchor="middle" fill="white" font-size="12" font-weight="700">家賃収入</text>
+      <text x="460" y="98" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">毎月安定して入る</text>
+
+      <line x1="528" y1="80" x2="568" y2="80" stroke="#D4AF37" stroke-width="2" marker-end="url(#arrowR)"/>
+
+      <rect x="571" y="50" width="110" height="60" rx="8" fill="#D4AF37"/>
+      <text x="626" y="75" text-anchor="middle" fill="#1A2744" font-size="11" font-weight="700">ローン返済後</text>
+      <text x="626" y="92" text-anchor="middle" fill="#1A2744" font-size="11" font-weight="700">資産になる</text>
+      <text x="626" y="107" text-anchor="middle" fill="rgba(26,39,68,0.7)" font-size="9">売却益も期待</text>
+
+      <defs>
+        <marker id="arrowR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#D4AF37"/>
+        </marker>
+      </defs>
+
+      <text x="350" y="167" text-anchor="middle" fill="#718096" font-size="11">※ 空室リスク・修繕費・固定資産税・管理費なども考慮が必要</text>
+    </svg>
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>現物不動産</th>
+        <th>REIT（リート）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>初期費用</strong></td>
+        <td>数百万〜数千万円</td>
+        <td>数万円〜</td>
+      </tr>
+      <tr>
+        <td><strong>管理手間</strong></td>
+        <td>大（入居者対応など）</td>
+        <td>なし（プロが運用）</td>
+      </tr>
+      <tr>
+        <td><strong>流動性</strong></td>
+        <td>低い（すぐ売れない）</td>
+        <td>高い（株と同じ）</td>
+      </tr>
+      <tr>
+        <td><strong>利回り目安</strong></td>
+        <td>表面3〜8%（実質は低め）</td>
+        <td>分配金利回り2〜5%</td>
+      </tr>
+      <tr>
+        <td><strong>レバレッジ</strong></td>
+        <td>◯（銀行融資）</td>
+        <td>✕（現金のみ）</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 08 まとめ・利回り -->
+<section id="summary">
+  <div class="sec-num">08</div>
+  <div class="section-divider"></div>
+  <h2 class="sec-title">まとめ——利回りと複利の力</h2>
+  <p class="sec-lead">「72の法則」でわかる複利の威力と、各資産の特性を整理します。</p>
+
+  <div class="summary-grid" style="margin-bottom:24px;">
+    <div class="summary-item">
+      <div class="s-icon">🏦</div>
+      <div class="s-name">銀行預金</div>
+      <div class="s-yield">0.1%</div>
+      <div class="s-risk">リスク：ほぼなし</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-icon">📜</div>
+      <div class="s-name">債券</div>
+      <div class="s-yield">1〜4%</div>
+      <div class="s-risk">リスク：低</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-icon">🥇</div>
+      <div class="s-name">金（ゴールド）</div>
+      <div class="s-yield">3〜8%</div>
+      <div class="s-risk">リスク：中</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-icon">🏢</div>
+      <div class="s-name">REIT</div>
+      <div class="s-yield">2〜5%</div>
+      <div class="s-risk">リスク：中</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-icon">📈</div>
+      <div class="s-name">インデックス</div>
+      <div class="s-yield">5〜10%</div>
+      <div class="s-risk">リスク：中〜高</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-icon">🏭</div>
+      <div class="s-name">個別株</div>
+      <div class="s-yield">-50%〜+∞</div>
+      <div class="s-risk">リスク：高</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-icon">🏠</div>
+      <div class="s-name">不動産</div>
+      <div class="s-yield">3〜8%</div>
+      <div class="s-risk">リスク：中</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-icon">₿</div>
+      <div class="s-name">仮想通貨</div>
+      <div class="s-yield">-90%〜+数千%</div>
+      <div class="s-risk">リスク：非常に高</div>
+    </div>
+  </div>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 700 220" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP', sans-serif">
+      <rect width="700" height="220" fill="#F0F4F8" rx="8"/>
+      <text x="350" y="28" text-anchor="middle" fill="#1A2744" font-size="13" font-weight="700">100万円を運用した場合の複利シミュレーション（30年）</text>
+
+      <!-- Grid -->
+      <line x1="80" y1="45" x2="80" y2="185" stroke="#CBD5E0" stroke-width="1"/>
+      <line x1="80" y1="185" x2="660" y2="185" stroke="#CBD5E0" stroke-width="1"/>
+
+      <!-- Grid lines -->
+      <line x1="80" y1="145" x2="660" y2="145" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="4,4"/>
+      <line x1="80" y1="105" x2="660" y2="105" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="4,4"/>
+      <line x1="80" y1="65" x2="660" y2="65" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="4,4"/>
+
+      <!-- Y labels -->
+      <text x="72" y="188" text-anchor="end" fill="#718096" font-size="10">100万</text>
+      <text x="72" y="148" text-anchor="end" fill="#718096" font-size="10">300万</text>
+      <text x="72" y="108" text-anchor="end" fill="#718096" font-size="10">600万</text>
+      <text x="72" y="68" text-anchor="end" fill="#718096" font-size="10">1000万</text>
+
+      <!-- X labels -->
+      <text x="80" y="200" text-anchor="middle" fill="#718096" font-size="10">0年</text>
+      <text x="273" y="200" text-anchor="middle" fill="#718096" font-size="10">10年</text>
+      <text x="466" y="200" text-anchor="middle" fill="#718096" font-size="10">20年</text>
+      <text x="659" y="200" text-anchor="middle" fill="#718096" font-size="10">30年</text>
+
+      <!-- 1% line (bank deposit) - barely moves -->
+      <polyline points="80,185 273,180 466,174 659,168" fill="none" stroke="#718096" stroke-width="1.5"/>
+      <!-- ~135万 at 30yr => (185-168)/(185-65)*(1000-100)+100 = 227万... let's make it visual -->
+
+      <!-- 3% line (gold/REIT-ish) -->
+      <polyline points="80,185 273,169 466,152 659,131" fill="none" stroke="#3A7BD5" stroke-width="2"/>
+
+      <!-- 7% line (index) -->
+      <polyline points="80,185 273,153 466,106 659,53" fill="none" stroke="#1A2744" stroke-width="2.5"/>
+
+      <!-- Fill under 7% -->
+      <polygon points="80,185 273,153 466,106 659,53 659,185" fill="#1A2744" opacity="0.07"/>
+
+      <!-- End labels -->
+      <text x="666" y="56" fill="#1A2744" font-size="10" font-weight="700">7% → 761万</text>
+      <text x="666" y="134" fill="#3A7BD5" font-size="10">3% → 243万</text>
+      <text x="666" y="171" fill="#718096" font-size="10">1% → 135万</text>
+
+      <!-- Legend -->
+      <line x1="100" y1="213" x2="125" y2="213" stroke="#1A2744" stroke-width="2.5"/>
+      <text x="130" y="217" fill="#1A2744" font-size="9" font-weight="700">年利7%（インデックス目安）</text>
+
+      <line x1="310" y1="213" x2="335" y2="213" stroke="#3A7BD5" stroke-width="2"/>
+      <text x="340" y="217" fill="#3A7BD5" font-size="9">年利3%（債券・REIT目安）</text>
+
+      <line x1="510" y1="213" x2="535" y2="213" stroke="#718096" stroke-width="1.5"/>
+      <text x="540" y="217" fill="#718096" font-size="9">年利1%（預金目安）</text>
+    </svg>
+    <div class="svg-label">複利の力：年利が1%違うだけで30年後の資産は大きく変わる</div>
+  </div>
+
+  <div class="highlight-box">
+    <h3>⚡ 72の法則</h3>
+    <p>「72 ÷ 年利 ＝ 資産が2倍になる年数」。<br>
+    例：年利4%なら 72÷4 ＝ <strong>18年で2倍</strong>。年利8%なら 72÷8 ＝ <strong>9年で2倍</strong>。<br>
+    早く始めるほど、時間が最強の武器になる。</p>
+  </div>
+</section>
+
+<!-- 09 NISA -->
+<section id="nisa">
+  <div class="sec-num" style="color:#2D9E6B;">09</div>
+  <div class="section-divider" style="background:#2D9E6B;"></div>
+  <h2 class="sec-title">番外編 —— NISA</h2>
+  <p class="sec-lead">投資の利益にかかる約20%の税金がゼロになる、政府公認の「お得な制度」。</p>
+
+  <div class="highlight-box" style="background:#1A3A30;margin-bottom:24px;">
+    <h3>🎁 NISAとは？</h3>
+    <p>通常、投資の利益（売却益・配当）には約20.315%の税金がかかります。NISAは一定額まで、この税金を<strong style="color:#E8C84A;">完全に非課税</strong>にする制度。2024年から「新NISA」として大幅に拡充されました。</p>
+  </div>
+
+  <div class="nisa-cards" style="margin-bottom:24px;">
+    <div class="nisa-card tsumitate">
+      <div class="nisa-card-label">NISA：つみたて投資枠</div>
+      <h3>毎月コツコツ積立</h3>
+      <ul>
+        <li>年間120万円まで非課税</li>
+        <li>長期積立・分散投資向け商品のみ</li>
+        <li>月100円〜スタート可能</li>
+        <li>インデックスファンドに最適</li>
+      </ul>
+    </div>
+    <div class="nisa-card seichoh">
+      <div class="nisa-card-label">NISA：成長投資枠</div>
+      <h3>個別株・ETFも自由に</h3>
+      <ul>
+        <li>年間240万円まで非課税</li>
+        <li>個別株・ETF・REITなど幅広く</li>
+        <li>スポット購入も可能</li>
+        <li>生涯投資枠：合計1,800万円</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 700 160" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP', sans-serif">
+      <rect width="700" height="160" fill="#F0F4F8" rx="8"/>
+      <text x="350" y="28" text-anchor="middle" fill="#1A2744" font-size="13" font-weight="700">NISAあり vs なし：30年後の差（月5万円積立、年利5%想定）</text>
+
+      <!-- Without NISA -->
+      <rect x="80" y="50" width="230" height="60" rx="10" fill="#E05252" opacity="0.15" stroke="#E05252" stroke-width="1.5"/>
+      <text x="195" y="75" text-anchor="middle" fill="#E05252" font-size="12" font-weight="700">NISAなし（課税口座）</text>
+      <text x="195" y="95" text-anchor="middle" fill="#E05252" font-size="20" font-weight="900">約3,316万円</text>
+      <text x="195" y="112" text-anchor="middle" fill="#718096" font-size="10">税引後（約20%課税）</text>
+
+      <!-- Arrow -->
+      <text x="350" y="82" text-anchor="middle" fill="#2D9E6B" font-size="20" font-weight="900">→</text>
+      <text x="350" y="100" text-anchor="middle" fill="#2D9E6B" font-size="10" font-weight="700">+約690万円</text>
+
+      <!-- With NISA -->
+      <rect x="390" y="50" width="260" height="60" rx="10" fill="#2D9E6B" opacity="0.12" stroke="#2D9E6B" stroke-width="2"/>
+      <text x="520" y="75" text-anchor="middle" fill="#2D9E6B" font-size="12" font-weight="700">NISA（非課税口座）</text>
+      <text x="520" y="95" text-anchor="middle" fill="#1A2744" font-size="22" font-weight="900">約4,006万円</text>
+      <text x="520" y="112" text-anchor="middle" fill="#2D9E6B" font-size="10">税金ゼロ！</text>
+
+      <text x="350" y="148" text-anchor="middle" fill="#718096" font-size="11">※ あくまでシミュレーション。実際の利回りは変動します。</text>
+    </svg>
+  </div>
+
+  <div class="card-row cols-3">
+    <div class="card">
+      <span class="card-icon">🏁</span>
+      <h3>まず始めるなら</h3>
+      <p>SBI証券か楽天証券でNISA口座を開設 → つみたて投資枠で全世界株インデックスを月5,000円から。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔄</span>
+      <h3>早く始めるほど有利</h3>
+      <p>複利の効果は時間が長いほど大きい。20代で始めた人と40代で始めた人では、同じ金額でも資産に大きな差が出る。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">💡</span>
+      <h3>おすすめ銘柄の例</h3>
+      <p>eMAXIS Slim 全世界株式（オール・カントリー）/ eMAXIS Slim 米国株式（S&P500）——どちらも低コストで人気。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p style="font-size:0.95rem;color:rgba(255,255,255,0.7);margin-bottom:8px;">投資の地図 — はじめての資産運用</p>
+  <p>本資料は教育目的で作成されています。投資には元本割れのリスクがあります。<br>実際の投資判断はご自身の責任で行い、必要に応じて専門家にご相談ください。</p>
+  <p style="margin-top:16px;">© 2024 Investment Guide for Beginners</p>
+</footer>
+
+</body>
+</html>
